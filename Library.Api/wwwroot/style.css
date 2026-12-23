@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+:root{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#163a35;background:#f3f6f2;--green:#146455;--line:#d8e1dc}
+body,h1,h2,p{margin:0}
+[hidden],.symbols{display:none!important}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+button,input,select{font:inherit;color:inherit;border-radius:10px}
+button,summary{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:none;border:none;padding:10px 15px;font-weight:600;color:var(--green)}
+button:hover,nav .active{background:#e7f3ed}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--green);color:white;padding:12px 22px}
+.primary:hover{background:#0b5045}
+input,select,.field{background:white;border:1px solid #cdd9d4;min-width:0;padding:12px 14px}
+input:focus,select:focus,.field:focus-within{outline:3px solid #18766419;border-color:var(--green)}
+input::placeholder{color:#83938e}
+label{display:block;font-size:15px;font-weight:600;margin:20px 0 8px}
+h1{font-size:36px;letter-spacing:-1.1px;line-height:1.3}
+p,#count{color:#60736c}
+#welcome{min-height:100svh;padding:40px 5vw;display:grid;place-items:center;background:radial-gradient(ellipse at top left,#e0efe7,transparent 60%),#f7f7f1}
+.panel{width:min(1060px,100%);display:grid;grid-template-columns:49% 51%;background:white;box-shadow:0 22px 70px #1e473621;border-radius:26px;overflow:hidden;min-height:630px}
+.picture{background:#c4e2d7 url(reading.svg) center/cover; padding:40px}
+.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:700;letter-spacing:-1px;color:#104e44}
+.brand svg{width:42px;height:42px}
+#login{margin:auto;width:min(75%,370px);padding:45px 0}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:700;margin-bottom:12px}
+#login h1{font-size:39px}
+#login p{margin:8px 0 34px}
+.field{display:flex;align-items:center;gap:12px;border-radius:11px;padding:0 0 0 16px;color:#607a72}
+.field input{flex:1;border:0;outline:none;padding:14px 0;color:#163a35}
+#reveal[aria-pressed=true]{background:#e7f3ed}
+#login .primary{width:100%;height:54px;margin:28px 0 20px}
+details{font-size:14px;color:#60736c;text-align:center}
+summary{list-style:none;color:var(--green);font-weight:600}
+.error:not(:empty),#message:not(:empty){margin-top:15px;color:#ae3628}
+header,article,dialog{background:white;border:1px solid var(--line)}
+.wrap{width:min(1160px,92%);margin:auto}
+header .wrap,nav,.bar,footer{display:flex;align-items:center;gap:12px}
+header .wrap{min-height:84px;justify-content:space-between}
+.bar{justify-content:space-between;margin:40px 0 24px}
+article,dialog{border-radius:18px;padding:24px;margin-bottom:40px}
+article .bar{margin:0 0 24px}
+#search{width:min(440px,100%)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:15px 10px;border-bottom:1px solid #e5ebe8;overflow-wrap:anywhere;min-width:105px}
+th{background:#f2f7f5;font-size:14px}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+td button{padding:6px 10px}
+.danger{color:#a33928}
+footer{margin-top:20px;justify-content:flex-end}
+#count{margin-right:auto}
+dialog{margin:auto;width:min(460px,94%);color:inherit}
+dialog::backdrop{background:#0a302e77}
+dialog input,dialog select{width:100%}
+dialog select{margin-top:7px}
+dialog p{margin-top:14px;overflow-wrap:anywhere}
+@media(max-width:850px){
+ .panel{grid-template-columns:42% 58%;min-height:560px}
+ #login{width:83%}
+ .picture{padding:25px;background-size:auto 100%}
+ header .wrap{flex-wrap:wrap;padding:14px 0}
+ nav{order:3;width:100%;justify-content:center;gap:0}
+}
+@media(max-width:680px){
+ #welcome{padding:16px}
+ .panel{display:block;max-width:460px;border-radius:18px}
+ .picture{height:160px;background-position:center 57%;padding:14px;background-size:cover}
+ .picture .brand{background:#ffffffeb;width:max-content;padding:4px 10px;border-radius:10px;font-size:19px;gap:5px}
+ .picture svg{width:29px;height:29px}
+ #login{padding:28px 0;width:86%}
+ #login p{margin-bottom:24px}
+ h1,#login h1{font-size:28px}
+ .bar{margin:24px 0 16px;flex-wrap:wrap}
+ article{padding:14px}
+ button,.primary{padding:10px 12px}
+ #desk{font-size:14px}
+}

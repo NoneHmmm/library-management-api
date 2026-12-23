@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lá Sách · Quản lý thư viện</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M2 10Q16 11 19 21V35Q13 29 2 29ZM38 10Q24 11 21 21V35Q27 29 38 29ZM19 16Q10 6 23 1Q26 11 19 16"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+</svg>
+<main id="welcome">
+  <section class="panel">
+    <div class="picture"><div class="brand"><svg><use href="#logo"/></svg>Lá Sách</div></div>
+    <form id="login">
+      <div class="eyebrow">QUẢN LÝ THƯ VIỆN</div>
+      <h1>Đăng nhập</h1>
+      <p>Chào mừng bạn trở lại với Lá Sách.</p>
+      <label for="username">Tên đăng nhập</label>
+      <div class="field"><svg><use href="#user"/></svg><input id="username" name="username" autocomplete="username" required value="librarian"></div>
+      <label for="password">Mật khẩu</label>
+      <div class="field"><svg><use href="#lock"/></svg><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button type="button" id="reveal" aria-label="Hiện mật khẩu"><svg><use href="#eye"/></svg></button></div>
+      <div class="error" role="alert"></div>
+      <button class="primary">Đăng nhập <svg><use href="#arrow"/></svg></button>
+      <details><summary>Quên mật khẩu?</summary>Liên hệ quản trị viên để đặt lại mật khẩu tài khoản thủ thư.</details>
+    </form>
+  </section>
+</main>
+<main id="desk" hidden>
+  <header><div class="wrap"><div class="brand"><svg><use href="#logo"/></svg>Lá Sách</div>
+    <nav><button data-tab="books">Kho sách</button><button data-tab="readers">Độc giả</button><button data-tab="loans">Mượn trả</button></nav>
+    <button id="logout">Đăng xuất</button>
+  </div></header>
+  <section class="wrap">
+    <div class="bar"><h1 id="heading"></h1><button id="add" class="primary"></button></div>
+    <article>
+      <div class="bar"><input type="search" id="search" aria-label="Tìm kiếm" maxlength="150">
+        <select id="filter" aria-label="Trạng thái phiếu"><option value="">Tất cả phiếu</option><option value="true">Đang mượn</option><option value="false">Đã trả</option></select>
+      </div>
+      <div id="message" role="status"></div>
+      <div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+      <footer><span id="count"></span><button id="prev">Trước</button><button id="next">Sau</button></footer>
+    </article>
+  </section>
+</main>
+<dialog><form id="editor">
+  <h2></h2><div id="fields"></div><div class="error" role="alert"></div>
+  <footer><button type="button" id="cancel">Hủy</button><button class="primary" id="save">Lưu</button></footer>
+</form></dialog>
+</body>
+</html>
